@@ -6,12 +6,12 @@
 
 RadioMaker es la aplicación principal de automatización y reproducción. Permite organizar audio en playlists, botoneras Cart, tandas y listas de programación. También incluye el File Manager o Explorador de Archivos, el control de buses de salida y herramientas de audio.
 
+![RadioMaker Main UI](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/Radiomaker_UI.jpg)
+
 Los complementos incluidos en el paquete amplían sus funciones:
 
 - **RMVoice** administra perfiles de voz y genera locuciones de hora y clima.
 - **RMWave** permite editar proyectos multipista `.rmw` y exportar mezclas.
-
-![RadioMaker Main UI](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/Radiomaker_UI.jpg)
 
 ## 2. Primeros pasos
 
@@ -26,6 +26,7 @@ Las tandas y los Encadenadores no tienen un selector de bus propio. Heredan el r
 
 ![RadioMaker Buses de Salida](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Config_Buses.jpg)
 ![RadioMaker Ruteo por modulos](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Config_Ruteo.jpg)
+![RadioMaker Configuracion de Politicas](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Config_Policy.jpg)
 
 ### 2.2 Familiarizarse con la ventana principal
 
@@ -102,6 +103,8 @@ Una pestaña **Programados** contiene elementos que el Scheduler dispara según 
 - **Bloque:** es un grupo que encadena playlists, tandas y archivos en el orden definido para luego reproducirla.
 
 Para programar un elemento, agréguelo a la lista, abra su editor y configure el contenido, los días, la hora, la prioridad y las demás opciones disponibles. Guarde el `.rms` y active la lista cuando quiera que el Scheduler la procese. Use el selector de bus de la pestaña para elegir la salida de Programados.
+
+![RadioMaker Edit Programado](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Programados_Edit.jpg)
 
 El panel **Eventos** muestra los próximos disparos de las listas activas, con su horario y duración; también incluye el estado y el registro del Scheduler.
 
