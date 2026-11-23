@@ -11,6 +11,8 @@ Los complementos incluidos en el paquete amplían sus funciones:
 - **RMVoice** administra perfiles de voz y genera locuciones de hora y clima.
 - **RMWave** permite editar proyectos multipista `.rmw` y exportar mezclas.
 
+![RadioMaker Main UI](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/Radiomaker_UI.jpg)
+
 ## 2. Primeros pasos
 
 ### 2.1 Revisar la salida de audio
