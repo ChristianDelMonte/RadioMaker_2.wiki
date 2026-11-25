@@ -2,7 +2,7 @@
 
 > Initial user manual for RadioMaker and its RMVoice and RMWave add-ons. The interface and features may change between releases.
 
-[Versión en español](manual-usuario.md) · **English**
+[Versión en español](https://github.com/ChristianDelMonte/RadioMaker_2/wiki) · **English**
 
 ## 1. What is RadioMaker?
 
