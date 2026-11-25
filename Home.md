@@ -2,6 +2,8 @@
 
 > Manual inicial de usuario para RadioMaker y sus complementos RMVoice y RMWave. La interfaz y las funciones pueden cambiar entre versiones
 
+[English version](https://github.com/ChristianDelMonte/RadioMaker_2/wiki/Home-English)
+
 ## 1. ¿Qué es RadioMaker?
 
 RadioMaker es la aplicación principal de automatización y reproducción. Permite organizar audio en playlists, botoneras Cart, tandas y listas de programación. También incluye el File Manager o Explorador de Archivos, el control de buses de salida y herramientas de audio.
