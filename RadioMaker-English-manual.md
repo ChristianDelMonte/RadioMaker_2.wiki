@@ -1,8 +1,8 @@
 # RadioMaker User Manual
 
-> Initial user manual for RadioMaker and its RMVoice and RMWave add-ons. The interface and features may change between releases.
+> User manual for RadioMaker and its RMVoice, RMWave, and RMCast add-ons. The interface and features may change between releases.
 
-[Versión en español](https://github.com/ChristianDelMonte/RadioMaker_2/wiki) · **English**
+[Versión en español](manual-usuario.md) · **English**
 
 ## 1. What is RadioMaker?
 
@@ -14,8 +14,19 @@ The add-ons included in the package extend its features:
 
 - **RMVoice** manages voice profiles and creates time and weather announcements.
 - **RMWave** edits multitrack `.rmw` projects and exports mixes.
+- **RMCast** streams audio to an Icecast or SHOUTcast 2 server. [See setup](#12-rmcast-streaming).
 
 ## 2. Getting started
+
+RadioMaker and all three add-ons support **English**, **Español**, and **Português (Brasil)**. RadioMaker asks once before the splash screen. Closing the picker selects the system language when supported and English otherwise. To switch later, go to **Settings → Interface language**.
+
+Each add-on remembers its own language.
+
+- **RMVoice** starts in the system language. Use the selector next to the theme button above the voice profiles.
+- **RMWave** starts in the system language. Open **Language** and choose **Português (Brasil)**, **English**, or **Español**.
+- **RMCast** uses RadioMaker’s language when opened from **Add-ons** and the system language when run separately. The language you choose at the top of the RMCast window takes precedence on subsequent launches.
+
+The welcome presentation plays once per user profile. With Portuguese selected, the welcome recording and the default RMVoice time and weather announcements play in Spanish. Custom profiles use their own recordings.
 
 ### 2.1 Check the audio output
 
@@ -34,7 +45,7 @@ Sequences and Chainers do not have their own bus selector. They inherit routing 
 
 The window is organized into these areas:
 
-- **Top bar:** File, Edit, Playlists, Settings, Add-ons, and Help menus; on-air indicator and theme selector.
+- **Top bar:** File, Edit, Playlists, Settings, Add-ons, and Help menus, plus the on-air indicator and theme selector. The **VST3** button appears when an on-air chain is loaded.
 - **Top information panel:** current and next content, time, clock, volume control, voice announcements, Ducking, and Emergency access.
 - **Left column:** Events and work tabs such as Scheduled, Sequences, Playlists, Chainers, and Notes.
 - **Center column:** Cart boards and work tabs. Spectrum, Equalizer, and Log are at the bottom.
@@ -150,12 +161,15 @@ Cart is a soundboard for triggering audio directly. Each button can have an assi
 
 ![RadioMaker Carts](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Carts.jpg)
 
-- Choose **Edit** on a button to assign or change its file and options.
-- Select a button and choose **Play** to trigger it.
-- Use **Stop All** to stop audio started from the board.
-- Enable or disable crossfade between Carts from the toolbar or Settings.
-- Choose the output using the Cart bus selector.
-- Right-click a button to edit it, edit its tags, open its project in RMWave, play it, stop it, or clear its assignment.
+The number in the upper-left corner identifies the button. Numbers start at 1 and increase from left to right, row by row. Empty carts show **+** and have no tooltip.
+
+1. Drag a file from **File Manager** onto a button, or right-click and choose **Edit**. Dropping another file on the same button replaces its audio.
+2. Check the duration in the lower-left corner. It now uses larger text. Hover over the button to see the file path.
+3. Double-click the button to play or stop its audio. You can also select it and choose **Play selected cart**. Use **Stop all carts** to stop the entire board.
+4. To clear a cart, click **X** in the upper-right corner or right-click and choose **Clear cart**. This removes the audio assignment and label, leaving the original file on disk. The **+** returns and the tooltip disappears.
+5. Save the board as a `.rcb` file to keep your changes.
+
+The context menu also lets you edit audio tags or open an assigned `.rmw` project in RMWave. Use the toolbar or **Settings** to toggle crossfade between carts. Choose the output with the board’s bus selector.
 
 You can keep more than one Cart board open in tabs. Chainers are not inserted into Cart playback.
 
@@ -174,6 +188,13 @@ In the lower center panel:
 
 The top panel shows the current and next audio. The mini visualizer and VU meter follow the active source, including RMVoice announcements when a stream is available.
 
+Right-click the **VU meter** in the top panel to select a view. A check mark identifies the active view. RadioMaker remembers it between sessions.
+
+- **Classic view** shows two rows. Both channels grow from left to right.
+- **Centered view** shows both channels on one row. From the center, the left channel grows to the left and the right channel to the right. The loudest levels are at the outer edges.
+
+Under **Settings → VU meter → Orientation**, select **Centered view** to preview it with **Console**, **LedSegments**, or **Minimal**. The **Vertical** option applies to the preview. The top panel uses the classic view when you select **Vertical** or **Horizontal**.
+
 Open **Settings** to adjust:
 
 - **Fade:** fade-in/out and crossfade.
@@ -183,12 +204,37 @@ Open **Settings** to adjust:
 - **Output Buses:** available devices and buses.
 - **Module Routing:** buses for Cart, Playlist, Scheduled, and File Manager.
 - **VU Meter:** meter appearance and behavior.
-- **Format Plugins:** audio extensions available in the package.
+- **Format plugins:** the **BASS** tab lists available audio formats, and the **On-air VST3** tab manages effects for the on-air output.
 - **Appearance:** visual options.
 - **Weather Data:** settings associated with weather announcements.
 - **Behavior:** coexistence policies for situations where two sources compete for playback resources.
 
 Settings take effect immediately where applicable. Bus configuration is saved from its section.
+
+### On-air VST3 effects
+
+RadioMaker accepts **VST3** effects with stereo input and output, built for
+RadioMaker's operating system and architecture. If a vendor distributes the same
+effect in VST2 and VST3, choose the VST3 version.
+
+1. Open **Settings → Format plugins → On-air VST3**. The panel shows the plugin folder within RadioMaker's user data directory (`RadioMaker/Plugins/VST3`).
+2. Copy the complete `.vst3` file or bundle there. RadioMaker checks plugins at startup. If it's already open, click **Scan again**.
+3. Select a plugin and click **Add to chain**. Add up to eight effects and arrange them with **Move up** and **Move down**. The signal runs through them from top to bottom.
+4. Click **Save and apply**. RadioMaker restores this chain at future launches. To prepare an effect that is still off air, select it, open **Parameters…**, and click **Save parameters** before applying the chain.
+5. During playback, open the **VST3** menu next to the on-air indicator and choose an effect. RadioMaker opens the plugin's editor when compatible. It also provides controls for the parameters the effect exposes. Adjustments take effect while you edit and are saved when you close the editor.
+
+Select the **ON-AIR bus** under **Settings → Module routing**. The chain receives
+the full stereo mix that RadioMaker sends to that bus's physical device,
+including other buses that use the same output. Select the
+device by name on those buses to share processing. The **System default**
+output can have its own mix.
+
+To compare with the original audio, enable **Chain bypass** and click
+**Save and apply**. To remove the chain from the device, remove all effects and
+save again. An attached chain adds about 100 ms of delay, plus any plugin
+latency. If a processed block misses its deadline or the worker process fails,
+RadioMaker keeps sending the original audio. On Linux with native Wayland, you
+can edit parameters using RadioMaker's controls.
 
 ### Audio tags and logging
 
@@ -259,7 +305,33 @@ Main RMWave keyboard shortcuts:
 | `Space` | Play or pause |
 | `Delete` | Delete selected clip or range |
 
-## 12. Emergency
+## 12. RMCast: streaming
+
+![RadioMaker RMCast addon](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Cast_Addon.jpg)
+
+### Choose the audio source
+
+- **From RadioMaker**, open **Add-ons > RMCast**. RMCast streams the **Air** device mix after effects. If the preview bus or any other bus shares that device, listeners will hear it too.
+- **As a standalone application**, run `RMCast.exe` on Windows or `RMCast` on Linux or macOS. Select the system audio input you want to stream.
+
+### Set up the server and start streaming
+
+1. Choose **Icecast** or **SHOUTcast 2**. Enter the server hostname or IP address without `http://` or `https://`, then enter the source port provided by your host.
+2. For **Icecast**, enter a mount point such as `/live.mp3`. For **SHOUTcast 2**, enter the stream ID assigned by the server, such as `1`.
+3. Enter the source password and, if required, the username. Enter the station name and choose an MP3 bitrate supported by the server, such as **128 kbps**.
+4. Click **Connect**. Play audio and check for activity on the RMCast VU meter. To confirm what listeners hear, open the listening URL on another device.
+
+> This version sends audio and credentials to the server without TLS encryption. Ask your provider which source port supports this connection type.
+
+### Monitor and stop the stream
+
+When you open RMCast from RadioMaker, the indicator on the main toolbar turns **green** while streaming and **red** if an error occurs or RMCast is trying to reconnect. **Gray** means there is no active stream. Hover over the indicator for the exact status.
+
+If the connection drops, RMCast automatically tries to reconnect. Click **Disconnect** to stop streaming and cancel further attempts.
+
+You can change the language and theme at the top of the window. RMCast saves your preferences between sessions. You will need to enter the password again when you reopen it.
+
+## 13. Emergency
 
 Configure Emergency under **Settings > Emergency**. Set up the intended source or playlist and its options before using it on air. The Emergency button starts the configured mode; the top banner indicates that it is active and offers **Stop Emergency**.
 
@@ -267,7 +339,7 @@ Run a controlled test off air to verify the source, volume, and bus before relyi
 
 ![RadioMaker Emergency Active](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Emergency.jpg)
 
-## 13. RadioMaker file formats
+## 14. RadioMaker file formats
 
 | Extension | Contents |
 | --- | --- |
@@ -283,7 +355,7 @@ The playlist generator uses **`.rpg`** presets; these store generator options an
 
 RadioMaker native formats store configuration and media paths. To move projects to another computer, also copy the referenced audio files or make sure they are available at the same paths.
 
-## 14. Troubleshooting
+## 15. Troubleshooting
 
 ### There is no audio
 
@@ -299,6 +371,16 @@ RadioMaker native formats store configuration and media paths. To move projects 
 3. Check the location and weather data for weather announcements.
 4. Test an announcement manually in RMVoice.
 
+### A VST3 effect is missing or has no audible effect
+
+If the panel reports a missing VST3 bridge, its controls are disabled. To
+enable them, restore your platform's bridge next to the RadioMaker executable
+and restart the application. Normal playback remains available.
+
+1. Check that the effect is a stereo VST3 for your platform and that the complete `.vst3` file or bundle is present. Click **Scan again** and check the rejected count.
+2. Make sure the effect is in the applied chain and **Chain bypass** is off. Test with audio routed to the on-air device.
+3. If the panel reports that the VST3 process stopped, click **Save and apply** to retry and check the **Log** for the error.
+
 ### A project cannot find its audio files
 
 Projects store paths to external media. Restore the audio files to their original locations or reassign the missing files in the corresponding editor.
@@ -307,7 +389,7 @@ Projects store paths to external media. Restore the audio files to their origina
 
 Check **Settings > Module Routing** and the tab's bus selector. Remember that Sequences and Chainers inherit routing from Scheduled playback or the playlist that plays them.
 
-## 15. Glossary
+## 16. Glossary
 
 - **Output bus:** an audio route associated with a playback device.
 - **Playlist:** a sequence of tracks that can be played manually.
