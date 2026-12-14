@@ -2,7 +2,7 @@
 
 > Manual de usuario para RadioMaker y sus complementos RMVoice, RMWave y RMCast. La interfaz y las funciones pueden cambiar entre versiones.
 
-[English version](user-manual.en.md)
+[English version](https://github.com/ChristianDelMonte/RadioMaker_2/wiki/RadioMaker-English-manual)
 
 ## 1. ¿Qué es RadioMaker?
 
