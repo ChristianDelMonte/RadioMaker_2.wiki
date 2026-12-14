@@ -1,8 +1,8 @@
 # Manual de uso de RadioMaker
 
-> Manual inicial de usuario para RadioMaker y sus complementos RMVoice y RMWave. La interfaz y las funciones pueden cambiar entre versiones
+> Manual de usuario para RadioMaker y sus complementos RMVoice, RMWave y RMCast. La interfaz y las funciones pueden cambiar entre versiones.
 
-[English version](https://github.com/ChristianDelMonte/RadioMaker_2/wiki/RadioMaker-English-manual)
+[English version](user-manual.en.md)
 
 ## 1. ¿Qué es RadioMaker?
 
@@ -14,8 +14,19 @@ Los complementos incluidos en el paquete amplían sus funciones:
 
 - **RMVoice** administra perfiles de voz y genera locuciones de hora y clima.
 - **RMWave** permite editar proyectos multipista `.rmw` y exportar mezclas.
+- **RMCast** transmite audio a un servidor Icecast o SHOUTcast 2. [Ver configuración](#12-rmcast-transmisión).
 
 ## 2. Primeros pasos
+
+RadioMaker y sus tres complementos ofrecen **Español**, **English** y **Português (Brasil)**. RadioMaker solicita el idioma una sola vez, antes de mostrar la pantalla de inicio. Si cierra el selector, la aplicación usa el idioma del sistema cuando está disponible y, en los demás casos, inicia en inglés. Para cambiarlo después, abra **Configuración → Idioma de la interfaz**.
+
+Cada complemento recuerda su propia selección.
+
+- **RMVoice** inicia con el idioma del sistema. Use el selector situado junto al botón de tema, encima de los perfiles de voz.
+- **RMWave** inicia con el idioma del sistema. Abra el menú **Idioma** y elija **Português (Brasil)**, **English** o **Español**.
+- **RMCast** usa el idioma de RadioMaker al abrirse desde **Complementos** y el del sistema al ejecutarse por separado. El idioma que elija en la parte superior de RMCast tendrá prioridad en los próximos inicios.
+
+La presentación se reproduce una vez por perfil de usuario. Con la interfaz en portugués, la presentación y las locuciones predeterminadas de hora y clima de RMVoice se escuchan en español. Los perfiles personalizados usan sus propias grabaciones.
 
 ### 2.1 Revisar la salida de audio
 
@@ -34,7 +45,7 @@ Las tandas y los Encadenadores no tienen un selector de bus propio. Heredan el r
 
 La ventana se organiza en estas áreas:
 
-- **Barra superior:** menús Archivo, Edición, Playlists, Configuración, Complementos y Ayuda; indicador de emisión y cambio de tema.
+- **Barra superior:** menús Archivo, Edición, Playlists, Configuración, Complementos y Ayuda, indicador de emisión y cambio de tema. El botón **VST3** aparece cuando hay una cadena cargada en Aire.
 - **Panel informativo superior:** contenido en reproducción, siguiente contenido, tiempo, hora, control de volumen, locuciones, Ducking y acceso a emergencia.
 - **Columna izquierda:** Eventos y pestañas de trabajo, como Programados, Tandas, Playlists, Encadenadores y Notas.
 - **Columna central:** botoneras Cart y pestañas de trabajo. En la parte inferior están Spectrum, Ecualizador y Log.
@@ -150,12 +161,15 @@ Cart es una botonera para disparar audios directamente. Cada botón puede tener 
 
 ![RadioMaker Carts](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Carts.jpg)
 
-- Use **Editar** en un botón para asignar o cambiar el archivo y sus opciones.
-- Seleccione un botón y use **Reproducir** para lanzarlo.
-- Use **Detener todos** para detener los audios disparados desde la botonera.
-- Active o desactive el crossfade entre Carts desde la barra de herramientas o desde configuracion.
-- Elija la salida desde el selector de bus del Cart.
-- Haga clic derecho en un botón para editarlo, cambiar sus tags, abrir su proyecto en RMWave, reproducirlo, detenerlo o limpiar su asignación.
+El número de la esquina superior izquierda identifica cada botón. La numeración empieza en 1 y avanza de izquierda a derecha, fila por fila. Los botones vacíos muestran **+** y no tienen ayuda emergente.
+
+1. Arrastre un archivo desde el **Explorador de archivos** hasta un botón o haga clic derecho y elija **Editar**. Si arrastra otro archivo al mismo botón, reemplazará el audio.
+2. Consulte la duración en la esquina inferior izquierda, ahora con letra más grande. Pase el puntero sobre el botón para ver la ruta del archivo.
+3. Haga doble clic en el botón para reproducir o detener el audio. También puede seleccionarlo y usar **Reproducir el botón seleccionado**. Use **Detener todos los botones** para detener toda la botonera.
+4. Para limpiar un Cart, pulse la **X** de la esquina superior derecha o haga clic derecho y elija **Limpiar botón**. Se quitan la asignación y la etiqueta, y el archivo original se conserva en el disco. Vuelve a aparecer el **+** y desaparece la ayuda emergente.
+5. Guarde la botonera como archivo `.rcb` para conservar los cambios.
+
+El menú contextual también permite editar los tags del audio o abrir un proyecto `.rmw` en RMWave. Active o desactive el crossfade entre Carts desde la barra de herramientas o desde **Configuración**. Elija la salida con el selector de bus de la botonera.
 
 Puede mantener más de una botonera abierta en pestañas. Los Carts no reciben inserciones de Encadenadores.
 
@@ -174,6 +188,13 @@ En el panel central inferior:
 
 El panel superior muestra el audio actual y el siguiente. El mini visualizador y el VU siguen la fuente activa, incluidas las locuciones RMVoice cuando hay un stream disponible.
 
+Haga clic derecho sobre el **VU Meter** del panel superior para cambiar de vista. El menú marca la vista activa y RadioMaker la recuerda al reiniciar.
+
+- **Vista clásica** muestra dos barras, una encima de la otra. Ambas crecen de izquierda a derecha.
+- **Vista centrada** muestra ambos canales en una sola fila. Desde el centro, el izquierdo crece hacia la izquierda y el derecho hacia la derecha. Los niveles más altos quedan en los extremos.
+
+En **Configuración → VU Meter → Orientación**, seleccione **Vista centrada** para probarla con los estilos **Console**, **LedSegments** o **Minimal**. La opción **Vertical** se aplica a la vista previa. El panel superior muestra la vista clásica al elegir **Vertical** u **Horizontal**.
+
 Abra **Configuración** para ajustar:
 
 - **Fade:** fades de entrada/salida y crossfade.
@@ -183,12 +204,38 @@ Abra **Configuración** para ajustar:
 - **Buses de salida:** dispositivos y buses disponibles.
 - **Ruteo por módulo:** bus para Cart, Playlist, Programados y File Manager.
 - **VU Meter:** apariencia y comportamiento del medidor.
-- **Plugins de formato:** extensiones de audio disponibles según el paquete.
+- **Plugins de formato:** pestaña **BASS** para los formatos disponibles y pestaña **VST3 de aire** para los efectos de la salida de Aire.
 - **Apariencia:** opciones visuales.
 - **Datos climáticos:** ajustes asociados a las locuciones del clima.
 - **Comportamiento:** políticas de coexistencia entre módulos cuando dos fuentes quieren usar recursos de reproducción al mismo tiempo.
 
 Los cambios de configuración se aplican en vivo cuando corresponda. La configuración de buses se guarda desde su sección.
+
+### Efectos VST3 en Aire
+
+RadioMaker acepta plugins **VST3** con entrada y salida estéreo, compilados para
+el sistema y la arquitectura de RadioMaker. Si un fabricante distribuye el mismo
+efecto en VST2 y VST3, elija la versión VST3.
+
+1. Abra **Configuración → Plugins de formato → VST3 de aire**. El panel muestra la carpeta de plugins dentro de los datos de usuario de RadioMaker (`RadioMaker/Plugins/VST3`).
+2. Copie allí el archivo o la carpeta completa `.vst3`. RadioMaker verifica los plugins al arrancar. Si ya está abierto, pulse **Volver a escanear**.
+3. Elija un plugin y pulse **Agregar a la cadena**. Puede agregar hasta ocho efectos y ordenarlos con **Subir** y **Bajar**. La señal pasa por ellos de arriba hacia abajo.
+4. Pulse **Guardar y aplicar**. RadioMaker restaura esa cadena en los siguientes arranques. Para preparar un efecto que todavía no está en Aire, selecciónelo, abra **Parámetros…** y pulse **Guardar parámetros** antes de aplicar la cadena.
+5. Durante la reproducción, abra el menú **VST3** junto al indicador de Aire y elija un efecto. RadioMaker abre el editor del plugin si es compatible. También ofrece sus propios controles para los parámetros que publica el efecto. Los ajustes se escuchan mientras edita y se guardan al cerrar el editor.
+
+Elija el **Bus de AIRE** en **Configuración → Ruteo por módulo**. La cadena
+recibe toda la mezcla estéreo que RadioMaker envía al dispositivo físico de ese
+bus. Incluye otros buses que usen la misma salida. Seleccione el
+dispositivo por nombre en esos buses para compartir el procesamiento. La salida
+**Sistema predeterminado** puede tener su propia mezcla.
+
+Para comparar con el audio original, marque **Bypass de cadena** y pulse
+**Guardar y aplicar**. Para retirar la cadena del dispositivo, quite todos los
+efectos y vuelva a guardar. Con la cadena conectada, el audio tiene alrededor de
+100 ms de retardo, además de la latencia de los plugins. Si un bloque procesado
+no llega a tiempo o falla el proceso auxiliar, RadioMaker sigue enviando el audio
+original. En Linux con Wayland directo, puede editar los parámetros desde los
+controles de RadioMaker.
 
 ### Tags de audio y registro
 
@@ -259,7 +306,33 @@ Atajos de teclado principales de RMWave:
 | `Espacio` | Reproducir o pausar |
 | `Delete` | Eliminar clip o rango seleccionado |
 
-## 12. Emergencia
+## 12. RMCast: transmisión
+
+![RadioMaker RMCast addon](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Cast_Addon.jpg)
+
+### Elegir la fuente de audio
+
+- **Desde RadioMaker**, abra **Complementos > RMCast**. Se transmite la mezcla del dispositivo de **Aire** después de aplicar los efectos. Si la preescucha u otro bus comparte ese dispositivo, también se escuchará en la transmisión.
+- **Como aplicación independiente**, ejecute `RMCast.exe` en Windows o `RMCast` en Linux o macOS. Seleccione la entrada de audio del sistema que desea transmitir.
+
+### Configurar el servidor e iniciar la transmisión
+
+1. Elija **Icecast** o **SHOUTcast 2**. Ingrese el nombre del servidor o su dirección IP, sin `http://` ni `https://`, y el puerto de origen indicado por su proveedor.
+2. Para **Icecast**, indique el punto de montaje, por ejemplo `/live.mp3`. Para **SHOUTcast 2**, ingrese el ID de transmisión asignado por el servidor, por ejemplo `1`.
+3. Ingrese la contraseña de origen y, si corresponde, el usuario. Indique el nombre de la emisora y elija una tasa de bits MP3 admitida por el servidor, por ejemplo **128 kbps**.
+4. Pulse **Conectar**. Reproduzca audio y compruebe que el medidor VU de RMCast muestre actividad. Para confirmar qué recibe la audiencia, abra la URL de escucha en otro dispositivo.
+
+> Esta versión envía el audio y las credenciales al servidor sin cifrado TLS. Consulte con su proveedor qué puerto admite este tipo de conexión.
+
+### Supervisar y detener la transmisión
+
+Al abrir RMCast desde RadioMaker, el indicador de la barra principal se pone **verde** durante la transmisión y **rojo** si ocurre un error o se está intentando restablecer la conexión. El **gris** indica que no hay transmisión activa. Pase el puntero sobre el indicador para consultar el estado exacto.
+
+Si la conexión se interrumpe, RMCast intenta restablecerla automáticamente. Pulse **Desconectar** para detener el envío y cancelar los reintentos.
+
+Puede cambiar el idioma y el tema en la parte superior de la ventana. RMCast guarda las preferencias entre sesiones. Al volver a abrirlo, deberá ingresar de nuevo la contraseña.
+
+## 13. Emergencia
 
 El control de emergencia se configura desde **Configuración > Emergencia**. Configure la fuente o playlist prevista y sus opciones antes de utilizarlo al aire. El botón de emergencia inicia el modo configurado; el banner superior indica que está activo y ofrece **Detener emergencia**.
 
@@ -267,7 +340,7 @@ Realice una prueba controlada fuera del aire para verificar la fuente, el volume
 
 ![RadioMaker Emergencia Activada](https://github.com/ChristianDelMonte/RadioMaker_2/blob/main/imagenes/RM_Emergency.jpg)
 
-## 13. Formatos de RadioMaker
+## 14. Formatos de RadioMaker
 
 | Extensión | Contenido |
 | --- | --- |
@@ -283,7 +356,7 @@ El generador de playlists utiliza presets **`.rpg`**; estos guardan opciones del
 
 Los formatos nativos de RadioMaker guardan configuración y rutas de medios. Para trasladar proyectos a otra computadora, copie también los archivos de audio referenciados o asegúrese de que estén disponibles en las mismas rutas.
 
-## 14. Solución de problemas
+## 15. Solución de problemas
 
 ### No se escucha audio
 
@@ -299,6 +372,16 @@ Los formatos nativos de RadioMaker guardan configuración y rutas de medios. Par
 3. Compruebe ubicación y datos climáticos para los anuncios de clima.
 4. Pruebe un anuncio manual desde RMVoice.
 
+### Un VST3 no aparece o no se escucha
+
+Si el panel indica que falta el puente VST3, los controles quedan deshabilitados.
+Para habilitarlos, restaure el puente de su plataforma junto al ejecutable de
+RadioMaker y reinicie la aplicación. La reproducción normal sigue disponible.
+
+1. Compruebe que el plugin sea VST3 estéreo para su plataforma y que el archivo o la carpeta `.vst3` esté completo. Pulse **Volver a escanear** y consulte el recuento de rechazados.
+2. Verifique que el efecto esté en la cadena aplicada y que **Bypass de cadena** esté desactivado. Pruebe con audio que salga por el dispositivo de Aire.
+3. Si el panel indica que el proceso VST3 se detuvo, pulse **Guardar y aplicar** para reintentar y consulte el **Log** para ver el error.
+
 ### Un proyecto no encuentra sus audios
 
 Los proyectos guardan rutas a medios externos. Restaure los audios a su ubicación original o vuelva a asignar los archivos faltantes desde el editor correspondiente.
@@ -307,7 +390,7 @@ Los proyectos guardan rutas a medios externos. Restaure los audios a su ubicaci�
 
 Revise **Configuración > Ruteo por módulo** y el selector de bus de la pestaña. Recuerde que Tandas y Encadenadores heredan el ruteo de Programados o de la playlist que los reproduce.
 
-## 15. Glosario
+## 16. Glosario
 
 - **Bus de salida:** ruta de audio asociada a un dispositivo de reproducción.
 - **Playlist:** secuencia de pistas que puede ejecutarse manualmente.
@@ -317,4 +400,3 @@ Revise **Configuración > Ruteo por módulo** y el selector de bus de la pestañ
 - **Encadenador:** audio insertado entre pistas de playlists o Programados.
 - **Mixado:** audio o locución asociado a una pista de playlist según su configuración.
 - **Fade/Crossfade:** transición gradual entre audios.
-
